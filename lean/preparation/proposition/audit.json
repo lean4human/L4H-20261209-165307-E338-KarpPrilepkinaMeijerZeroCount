@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict premise on p excludes the empty vector and the weak coordinate inequality includes a_i = 0. Each b_i is real.",
+      "clause": "parameters",
+      "conclusion": "For each admissible pair of real vectors the remaining premises imply the comparison of its two interior zero sets.",
+      "definitions": "The index in the numerator-shift condition ranges over all p coordinates of a. The shared Fin p also makes the denominator vector equally long.",
+      "dependencies": "The parameter domain uses only the Lean natural and real types, Fin p, and their order relations.",
+      "hypotheses": "The source requires p at least one and every a_i at least zero. The Lean premises 0 < p and ∀ i, 0 ≤ a i state these conditions.",
+      "nonvacuity": "The admissible choice p = 1 with a_1 = 0 and b_1 = 1 satisfies the coordinate restriction and has positive excess.",
+      "quantifiers": "The leading universal binders choose every natural length p and a pair of real-valued functions on Fin p, the two real p-vectors.",
+      "scope_and_credit": "Karp and Prilepkina impose the coordinate hypotheses in §2, Conjecture 1. The two equal lengths come from the G-function and power sum there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes ψ = 0. Excesses 1/2 and 1 are included in the symmetric-integral branch.",
+      "clause": "positive-excess",
+      "conclusion": "The zero-count comparison is asserted under this positive-excess premise across both branches of the definition of MeijerZeroCount.meijerG.",
+      "definitions": "The finite sum over Fin p computes the source excess ψ in the order b_i minus a_i, with one term per coordinate.",
+      "dependencies": "The premise uses a Fin p sum of real differences. The analytic representation on its domain is supported by the specialized Theorem 6.",
+      "hypotheses": "The only excess hypothesis in wishpool_target_prop is 0 < ∑ i, (b i - a i), which includes every positive value of ψ.",
+      "nonvacuity": "For p = 1 and a_1 = 0, choosing b_1 = 1/2 or b_1 = 2 gives admissible data in each of the two branches.",
+      "quantifiers": "The positive-excess premise follows the universal vector binders and is tested once for each pair of vectors.",
+      "scope_and_credit": "The threshold ψ > 0 comes from the paper. The fixed TrureTuring refutation applies to the restriction ψ > 1 and suffices to refute the universal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count excludes 0 and 1. Since the real powers agree at 1, that endpoint would otherwise contribute a zero for every pair.",
+      "clause": "control-sum",
+      "conclusion": "The right-hand set includes a point precisely when it lies in the interval and this control sum is zero.",
+      "definitions": "MeijerZeroCount.control takes real powers and sums t^(a_i) minus t^(b_i) over Fin p, preserving the sign and both families of exponents.",
+      "dependencies": "The definition uses finite addition and Mathlib real powers. Equation (9) fixes the formula used in the conjecture.",
+      "hypotheses": "The count uses 0 < t < 1, so every base is positive and all powers in the formula are defined for real exponents.",
+      "nonvacuity": "The accepted parameters p = 1, a_1 = 0, b_1 = 1 give the control function 1 - t on the interval.",
+      "quantifiers": "For arbitrary parameters the control sum is evaluated at each real t in the open interval when the right-hand zero set is formed.",
+      "scope_and_credit": "The definition is the v(t) in equation (9) and §2 of the paper, used on the open interval in the printed zero-count assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Denominator Gamma poles are interpreted through the reciprocal Gamma factors of the contour integrand. An isolated contour point has no effect on either integral.",
+      "clause": "gamma-quotient",
+      "conclusion": "The quotient feeds the same contour integral in both branches of MeijerZeroCount.meijerG, giving the value whose zero set is counted.",
+      "definitions": "MeijerZeroCount.gammaQuot puts the Γ(a_i+s) product in the numerator and the Γ(b_i+s) product in the denominator. The display places b above a.",
+      "dependencies": "The formula is the contour definition preceding Conjecture 1. It is also (21) with p = q and all scales equal to one. Lean uses Complex.Gamma.",
+      "hypotheses": "All a_i are nonnegative, so Re s = 1 lies to the right of the numerator Gamma poles. The positive base x supplies the usual complex power x^(-s).",
+      "nonvacuity": "For example p = 1, a_1 = 0, b_1 = 2 gives the regular quotient Γ(s)/Γ(s+2) along Re s = 1.",
+      "quantifiers": "For each pair of vectors the Gamma quotient is a function of complex s. Each of the two products ranges over all p coordinates.",
+      "scope_and_credit": "The paper attributes the Meijer representation in §2 and explains its specialization from Fox H. The frozen quotient follows this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality ψ = 1 is handled by the symmetric limit. The zero set uses 0 < x < 1 throughout the absolute branch.",
+      "clause": "absolute-inversion",
+      "conclusion": "This branch therefore gives the absolutely convergent contour value of the paper, for the x used in the counted left-hand set.",
+      "definitions": "The assignment s = 1 + iy gives ds = i dy and yields the 1/(2π) normalization in mellinInv 1 with the same quotient and power.",
+      "dependencies": "The absolute convergence follows from the Stirling expansion (23), and the real-line integral is expressed with Mathlib MellinInversion.",
+      "hypotheses": "The branch condition 1 < ∑ i, (b i - a i) implements ψ > 1. In (23), unit scales give ρ = 1 and μ = ψ, so the decay along the line is O(|y|^(-ψ)).",
+      "nonvacuity": "The fixed witness a = (3, 3), b = (1, 7) is in this branch because the sum of the coordinate differences is 2.",
+      "quantifiers": "For each admissible parameter pair at excess ψ > 1 and each x in the open unit interval, the first branch evaluates the contour value.",
+      "scope_and_credit": "The paper provides the analytic contour representation. The frozen definition also coincides with the archived upstream restriction where it uses mellinInv 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This branch covers ψ = 1 and every smaller positive ψ. The open counting interval excludes x = ρ = 1, the possible exception in Theorem 6.",
+      "clause": "symmetric-inversion",
+      "conclusion": "Theorem 6 and its proof supply convergence to the paper contour value. Filter.limUnder atTop of the finite integrals expresses the same symmetric limit.",
+      "definitions": "After s = 1 + iy, the two truncated endpoints give y = -R and y = R. The frozen integral uses x^(-s) times the Gamma quotient and the factor 1/(2π).",
+      "dependencies": "The definition uses Lean interval integration, complex powers and Filter.limUnder. The source justification is Theorem 6 and the c ± iR limit on p. 13.",
+      "hypotheses": "In Theorem 6 the scales balance because both lists have length p and all scales are one. Thus μ = ψ > 0, ρ = 1 and c = 1 is greater than the pole bound γ.",
+      "nonvacuity": "For p = 1, a_1 = 0 and b_1 = 1/2, the contour lies in this branch and the paper gives convergence for all interior x.",
+      "quantifiers": "The symmetric limit defines the value at each 0 < x < 1 for all parameters with positive excess at most one.",
+      "scope_and_credit": "Karp and Prilepkina prove the analytic representation in Theorem 6. It is used to express the full range of their separate Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded by Set.Ioo. Extended cardinality represents an infinite set by top, matching the frozen convention +∞.",
+      "clause": "interior-zero-count",
+      "conclusion": "The Meijer zero count is on the left of ≤ and the power-sum count is on the right, which is the direction in the printed Conjecture 1.",
+      "definitions": "The predicates are the complex-valued Meijer function equal to zero and the real-valued control sum equal to zero. Set.encard counts distinct elements.",
+      "dependencies": "The comparison is built from the two preceding function definitions and Mathlib Set.encard in Data.Set.Card.",
+      "hypotheses": "Both sides use the same parameter pair and the exact open intervals. The proposition retains the nonnegative numerator shifts and strictly positive excess.",
+      "nonvacuity": "Admissible data exist in each branch. For the archived witness with p = 2 and ψ = 2, the two sets have cardinalities 2 and 1.",
+      "quantifiers": "The comparison is universal in p, a and b under the listed premises. Each zero set ranges over real points in its own copy of (0, 1).",
+      "scope_and_credit": "The universal inequality is Karp and Prilepkina’s Conjecture 1. TrureTuring is credited for the later counterexample, as a separate formal result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20000620bdd334d523e89330049fca2255c1a78be2cbb44b5566d3ef78aaa96c",
+  "repository": "lean4human/L4H-20261209-165307-E338-KarpPrilepkinaMeijerZeroCount",
+  "reviewer_operation": "site-review-CM_KoFnuIkUHKUuZNwuq4-0Z93WjdUJjn78PuvWPdkw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses account for the shared positive length, real coordinates, coordinatewise nonnegativity of a, strictly positive excess, both named functions, the two regimes for the vertical contour, and the directed comparison on the open unit intervals. The frozen distinct-zero convention is expressed by Set.encard. Equations (9) and (21), the Meijer contour formula on p. 5, and Theorem 6 on pp. 12–13 supply the definitions for the full Conjecture 1.",
+  "source_digest": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5",
+  "target_id": "proposition"
+}

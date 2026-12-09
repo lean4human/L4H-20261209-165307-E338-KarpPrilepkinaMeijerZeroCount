@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p\\ge 1$ be an integer and let $a,b\\in\\mathbb R^p$ satisfy $a_i\\ge 0$ for every $i$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (p : ℕ) (a b : Fin p → ℝ), 0 < p → (∀ i, 0 ≤ a i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\psi=\\sum_{i=1}^p(b_i-a_i)>0$",
+      "id": "positive-excess",
+      "lean_fragment": "    0 < ∑ i, (b i - a i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<t<1$, set\n$$v(t)=\\sum_{i=1}^p(t^{a_i}-t^{b_i}).$$",
+      "id": "control-sum",
+      "lean_fragment": "noncomputable def MeijerZeroCount.control {p : ℕ} (a b : Fin p → ℝ) (t : ℝ) : ℝ :=\n  ∑ i, (t ^ (a i) - t ^ (b i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<x<1$, the Meijer $G$-function in the conjecture is given by\n$$G_{p,p}^{p,0}\\!\\left(x\\,\\middle|\\,\\begin{matrix}b\\\\a\\end{matrix}\\right)\n=\\frac{1}{2\\pi i}\\int_{1-i\\infty}^{1+i\\infty}\n  x^{-s}\\frac{\\prod_{j=1}^p\\Gamma(a_j+s)}{\\prod_{j=1}^p\\Gamma(b_j+s)}\\,ds.$$",
+      "id": "gamma-quotient",
+      "lean_fragment": "noncomputable def MeijerZeroCount.gammaQuot {p : ℕ} (a b : Fin p → ℝ) (s : ℂ) : ℂ :=\n  (∏ i, Complex.Gamma (a i + s)) / ∏ i, Complex.Gamma (b i + s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertical integral is absolutely convergent when $\\psi>1$.",
+      "id": "absolute-inversion",
+      "lean_fragment": "noncomputable def MeijerZeroCount.meijerG {p : ℕ} (a b : Fin p → ℝ) (x : ℝ) : ℂ :=\n  if 1 < ∑ i, (b i - a i) then\n    mellinInv 1 (MeijerZeroCount.gammaQuot a b) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<\\psi\\le 1$, take the limit of the integrals from $1-iR$ to $1+iR$ as $R\\to\\infty$, as in Theorem 6.",
+      "id": "symmetric-inversion",
+      "lean_fragment": "  else\n    Filter.limUnder Filter.atTop (fun R : ℝ =>\n      ((2 * Real.pi : ℝ) : ℂ)⁻¹ *\n        (∫ t in -R..R,\n          let s : ℂ := 1 + (t : ℂ) * Complex.I\n          (x : ℂ) ^ (-s) * MeijerZeroCount.gammaQuot a b s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $p,a,b$, is the number of distinct zeros of $G_{p,p}^{p,0}(x\\mid b/a)$ on $(0,1)$ at most the number of distinct zeros of $v(t)$ on $(0,1)$? Count an infinite zero set as $+\\infty$.",
+      "id": "interior-zero-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (a b : Fin p → ℝ), 0 < p → (∀ i, 0 ≤ a i) →\n    0 < ∑ i, (b i - a i) →\n    {x : ℝ | x ∈ Set.Ioo 0 1 ∧ MeijerZeroCount.meijerG a b x = 0}.encard ≤\n      {t : ℝ | t ∈ Set.Ioo 0 1 ∧ MeijerZeroCount.control a b t = 0}.encard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-421cf61a8d6ca0d76c1425878b7c1488742883e0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full zero-count comparison with strictly positive excess, using extended cardinalities and the vertical contour in both convergence regimes.",
+      "credit": "D. B. Karp and E. G. Prilepkina posed Conjecture 1 in arXiv:1501.05388v2, §2, p. 5. Their Theorem 6 gives the vertical-contour representation. TrureTuring later refuted the universal comparison using a counterexample with excess 2.",
+      "motivation": "The conjecture asks whether a finite sum of real powers bounds the number of interior zeros of the inverse Mellin transform of a Gamma quotient built from the same vectors.",
+      "statement": "Let $p\\ge 1$ be an integer and let $a,b\\in\\mathbb R^p$ satisfy $a_i\\ge 0$ for every $i$ and $\\psi=\\sum_{i=1}^p(b_i-a_i)>0$. For $0<t<1$, set\n$$v(t)=\\sum_{i=1}^p(t^{a_i}-t^{b_i}).$$\nFor $0<x<1$, the Meijer $G$-function in the conjecture is given by\n$$G_{p,p}^{p,0}\\!\\left(x\\,\\middle|\\,\\begin{matrix}b\\\\a\\end{matrix}\\right)\n=\\frac{1}{2\\pi i}\\int_{1-i\\infty}^{1+i\\infty}\n  x^{-s}\\frac{\\prod_{j=1}^p\\Gamma(a_j+s)}{\\prod_{j=1}^p\\Gamma(b_j+s)}\\,ds.$$\nThe vertical integral is absolutely convergent when $\\psi>1$. For $0<\\psi\\le 1$, take the limit of the integrals from $1-iR$ to $1+iR$ as $R\\to\\infty$, as in Theorem 6.\n\nFor every such $p,a,b$, is the number of distinct zeros of $G_{p,p}^{p,0}(x\\mid b/a)$ on $(0,1)$ at most the number of distinct zeros of $v(t)$ on $(0,1)$? Count an infinite zero set as $+\\infty$.",
+      "title": "Karp–Prilepkina Meijer G Zero-Count Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留参数差和严格为正的完整范围，按绝对收敛和对称截断极限两种情形定义竖直围道积分，并用扩展基数比较不同零点的个数。",
+      "credit": "D. B. Karp 与 E. G. Prilepkina 在 arXiv:1501.05388v2 第 2 节第 5 页提出猜想 1，并在定理 6 给出适用的竖直围道表示。TrureTuring 后续以参数差和为 2 的反例否证该全称命题。",
+      "motivation": "猜想用同一对参数向量构造有限幂和与伽马函数商，询问幂和在开区间内的零点数能否控制伽马函数商的逆梅林变换在该区间内的零点数。",
+      "statement": "设 $p\\ge 1$ 为整数，$a,b\\in\\mathbb R^p$ 满足对每个 $i$ 都有 $a_i\\ge 0$，且 $\\psi=\\sum_{i=1}^p(b_i-a_i)>0$。对 $0<t<1$，令\n$$v(t)=\\sum_{i=1}^p(t^{a_i}-t^{b_i}).$$\n对 $0<x<1$，猜想中的梅耶 $G$ 函数由下式给出\n$$G_{p,p}^{p,0}\\!\\left(x\\,\\middle|\\,\\begin{matrix}b\\\\a\\end{matrix}\\right)\n=\\frac{1}{2\\pi i}\\int_{1-i\\infty}^{1+i\\infty}\n  x^{-s}\\frac{\\prod_{j=1}^p\\Gamma(a_j+s)}{\\prod_{j=1}^p\\Gamma(b_j+s)}\\,ds.$$\n当 $\\psi>1$ 时，竖直围道积分绝对收敛。当 $0<\\psi\\le 1$ 时，按定理 6 取从 $1-iR$ 到 $1+iR$ 的积分在 $R\\to\\infty$ 时的极限。\n\n对于所有满足上述条件的 $p,a,b$，$G_{p,p}^{p,0}(x\\mid b/a)$ 在 $(0,1)$ 上的不同零点数是否至多等于 $v(t)$ 在 $(0,1)$ 上的不同零点数？无限零点集的计数记为 $+\\infty$。",
+      "title": "Karp–Prilepkina 梅耶 G 函数零点计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165307-E338-KarpPrilepkinaMeijerZeroCount",
+  "review_scope": {
+    "boundary_cases": "The strict excess premise excludes ψ = 0. At ψ = 1 the symmetric limit applies. Both counts omit 0 and 1. The frozen convention assigns top to an infinite zero set.",
+    "correspondence": {
+      "conclusion": "The extended cardinality of the Meijer zero set in (0, 1) is at most the extended cardinality of the control-sum zero set in (0, 1).",
+      "correspondence": "Fin p indexes the p coordinates, Set.Ioo supplies the two open intervals, and Set.encard supplies the counts. The contour parameter s = 1 + iy recovers the kernel and normalization of both Lean branches.",
+      "definitions": "The power sum is (9). The Gamma quotient and the contour formula are in §2 and the unit-scale case of (21). Theorem 6 and its proof give the convergence and truncation used in the Lean branches.",
+      "hypotheses": "The vectors have equal positive length and real entries, every numerator shift is nonnegative, and ψ is the strictly positive sum of b_i − a_i.",
+      "reviewer": "site-review-CM_KoFnuIkUHKUuZNwuq4-0Z93WjdUJjn78PuvWPdkw",
+      "scope": "The audit covers the full Conjecture 1 with ψ > 0. The fixed TrureTuring result uses ψ > 1. Conjectures 2 and 3 have distinct source coordinates and their own hypotheses.",
+      "source_statement": "Conjecture 1 in §2, p. 5 of arXiv:1501.05388v2 compares Meijer G zeros with power-sum zeros for a_i ≥ 0 and ψ > 0."
+    },
+    "dependencies": "The frozen target imports Mathlib MellinInversion, Gamma.Basic and Data.Set.Card. Its source comparison uses (9), the Meijer contour definition, (21), and Theorem 6. The proof adapter imports the fixed upstream theorem independently.",
+    "domains": "The parameters are a positive natural p and real vectors of length p. The two variables being counted range over real points in (0, 1). The Gamma quotient is evaluated on the complex line Re s = 1.",
+    "nonvacuity": "For p = 1, a_1 = 0, the choices b_1 = 1/2 and b_1 = 2 meet the hypotheses in each branch. The archived counterexample a = (3, 3), b = (1, 7) also meets every premise.",
+    "preparer": "site-publication-421cf61a8d6ca0d76c1425878b7c1488742883e0",
+    "reviewer": "site-review-CM_KoFnuIkUHKUuZNwuq4-0Z93WjdUJjn78PuvWPdkw",
+    "source_sha256": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5",
+    "target_digest": "cf2818cf649f05fb7bb044d7021c63fd18c71fd88cecfbdd58baf6759175a51c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. B. Karp",
+      "E. G. Prilepkina"
+    ],
+    "locator": "arXiv:1501.05388v2, §2, Conjecture 1, printed and PDF p. 5.",
+    "path": "README.md",
+    "prior_credit": "Karp and Prilepkina posed the comparison. They report after Theorem 2 that an interior zero of the Meijer G-function forces an interior zero of the power sum under the hypotheses of that theorem. TrureTuring’s cited Result.result refutes the comparison on the admissible range ψ > 1, which also refutes the original universal assertion for ψ > 0.",
+    "revision": "421cf61a8d6ca0d76c1425878b7c1488742883e0",
+    "sha256": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5"
+  },
+  "source_digest": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5",
+  "sources": {
+    "README.md": {
+      "sha256": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.MellinInversion\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Data.Set.Card\n\nopen MeasureTheory\n\nnoncomputable def MeijerZeroCount.gammaQuot {p : ℕ} (a b : Fin p → ℝ) (s : ℂ) : ℂ :=\n  (∏ i, Complex.Gamma (a i + s)) / ∏ i, Complex.Gamma (b i + s)\n\n/-- The vertical-contour value on (0, 1), with the improper integral from Theorem 6\nof arXiv:1501.05388v2 when the parameter excess is at most one. -/\nnoncomputable def MeijerZeroCount.meijerG {p : ℕ} (a b : Fin p → ℝ) (x : ℝ) : ℂ :=\n  if 1 < ∑ i, (b i - a i) then\n    mellinInv 1 (MeijerZeroCount.gammaQuot a b) x\n  else\n    Filter.limUnder Filter.atTop (fun R : ℝ =>\n      ((2 * Real.pi : ℝ) : ℂ)⁻¹ *\n        (∫ t in -R..R,\n          let s : ℂ := 1 + (t : ℂ) * Complex.I\n          (x : ℂ) ^ (-s) * MeijerZeroCount.gammaQuot a b s))\n\nnoncomputable def MeijerZeroCount.control {p : ℕ} (a b : Fin p → ℝ) (t : ℝ) : ℝ :=\n  ∑ i, (t ^ (a i) - t ^ (b i))\n\n/-- Karp–Prilepkina Conjecture 1, arXiv:1501.05388v2, §2, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (a b : Fin p → ℝ), 0 < p → (∀ i, 0 ≤ a i) →\n    0 < ∑ i, (b i - a i) →\n    {x : ℝ | x ∈ Set.Ioo 0 1 ∧ MeijerZeroCount.meijerG a b x = 0}.encard ≤\n      {t : ℝ | t ∈ Set.Ioo 0 1 ∧ MeijerZeroCount.control a b t = 0}.encard\n",
+    "state": "preparing",
+    "target_digest": "cf2818cf649f05fb7bb044d7021c63fd18c71fd88cecfbdd58baf6759175a51c"
+  },
+  "target_id": "proposition"
+}

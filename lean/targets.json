@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165307-E338-KarpPrilepkinaMeijerZeroCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p\\ge 1$ be an integer and let $a,b\\in\\mathbb R^p$ satisfy $a_i\\ge 0$ for every $i$ and $\\psi=\\sum_{i=1}^p(b_i-a_i)>0$. For $0<t<1$, set\n$$v(t)=\\sum_{i=1}^p(t^{a_i}-t^{b_i}).$$\nFor $0<x<1$, the Meijer $G$-function in the conjecture is given by\n$$G_{p,p}^{p,0}\\!\\left(x\\,\\middle|\\,\\begin{matrix}b\\\\a\\end{matrix}\\right)\n=\\frac{1}{2\\pi i}\\int_{1-i\\infty}^{1+i\\infty}\n  x^{-s}\\frac{\\prod_{j=1}^p\\Gamma(a_j+s)}{\\prod_{j=1}^p\\Gamma(b_j+s)}\\,ds.$$\nThe vertical integral is absolutely convergent when $\\psi>1$. For $0<\\psi\\le 1$, take the limit of the integrals from $1-iR$ to $1+iR$ as $R\\to\\infty$, as in Theorem 6.\n\nFor every such $p,a,b$, is the number of distinct zeros of $G_{p,p}^{p,0}(x\\mid b/a)$ on $(0,1)$ at most the number of distinct zeros of $v(t)$ on $(0,1)$? Count an infinite zero set as $+\\infty$.",
+          "title": "Karp–Prilepkina Meijer G Zero-Count Conjecture",
+          "value": "The comparison asks whether a finite power sum controls the number of interior zeros of the inverse Mellin transform of the corresponding gamma quotient."
+        },
+        "zh": {
+          "statement": "设 $p\\ge 1$ 为整数，$a,b\\in\\mathbb R^p$ 满足对每个 $i$ 都有 $a_i\\ge 0$，且 $\\psi=\\sum_{i=1}^p(b_i-a_i)>0$。对 $0<t<1$，令\n$$v(t)=\\sum_{i=1}^p(t^{a_i}-t^{b_i}).$$\n对 $0<x<1$，猜想中的梅耶 $G$ 函数由下式给出\n$$G_{p,p}^{p,0}\\!\\left(x\\,\\middle|\\,\\begin{matrix}b\\\\a\\end{matrix}\\right)\n=\\frac{1}{2\\pi i}\\int_{1-i\\infty}^{1+i\\infty}\n  x^{-s}\\frac{\\prod_{j=1}^p\\Gamma(a_j+s)}{\\prod_{j=1}^p\\Gamma(b_j+s)}\\,ds.$$\n当 $\\psi>1$ 时，竖直围道积分绝对收敛。当 $0<\\psi\\le 1$ 时，按定理 6 取从 $1-iR$ 到 $1+iR$ 的积分在 $R\\to\\infty$ 时的极限。\n\n对于所有满足上述条件的 $p,a,b$，$G_{p,p}^{p,0}(x\\mid b/a)$ 在 $(0,1)$ 上的不同零点数是否至多等于 $v(t)$ 在 $(0,1)$ 上的不同零点数？无限零点集的计数记为 $+\\infty$。",
+          "title": "Karp–Prilepkina 梅耶 G 函数零点计数猜想",
+          "value": "这个比较考察能否用有限幂和的零点数控制相应伽马函数商的逆梅林变换在区间内部的零点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. B. Karp",
+          "E. G. Prilepkina"
+        ],
+        "locator": "arXiv:1501.05388v2, §2, Conjecture 1, printed and PDF p. 5.",
+        "path": "README.md",
+        "prior_credit": "Karp and Prilepkina posed the comparison. They report after Theorem 2 that an interior zero of the Meijer G-function forces an interior zero of the power sum under the hypotheses of that theorem. TrureTuring’s cited Result.result refutes the comparison on the admissible range ψ > 1, which also refutes the original universal assertion for ψ > 0.",
+        "revision": "421cf61a8d6ca0d76c1425878b7c1488742883e0",
+        "sha256": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5"
+      },
+      "state": "preparing",
+      "target_digest": "cf2818cf649f05fb7bb044d7021c63fd18c71fd88cecfbdd58baf6759175a51c"
+    }
+  }
 }

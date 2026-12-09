@@ -24,6 +24,30 @@
           "value": "这个比较考察能否用有限幂和的零点数控制相应伽马函数商的逆梅林变换在区间内部的零点数。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict excess premise excludes ψ = 0. At ψ = 1 the symmetric limit applies. Both counts omit 0 and 1. The frozen convention assigns top to an infinite zero set.",
+        "correspondence": {
+          "conclusion": "The extended cardinality of the Meijer zero set in (0, 1) is at most the extended cardinality of the control-sum zero set in (0, 1).",
+          "correspondence": "Fin p indexes the p coordinates, Set.Ioo supplies the two open intervals, and Set.encard supplies the counts. The contour parameter s = 1 + iy recovers the kernel and normalization of both Lean branches.",
+          "definitions": "The power sum is (9). The Gamma quotient and the contour formula are in §2 and the unit-scale case of (21). Theorem 6 and its proof give the convergence and truncation used in the Lean branches.",
+          "hypotheses": "The vectors have equal positive length and real entries, every numerator shift is nonnegative, and ψ is the strictly positive sum of b_i − a_i.",
+          "reviewer": "site-review-CM_KoFnuIkUHKUuZNwuq4-0Z93WjdUJjn78PuvWPdkw",
+          "scope": "The audit covers the full Conjecture 1 with ψ > 0. The fixed TrureTuring result uses ψ > 1. Conjectures 2 and 3 have distinct source coordinates and their own hypotheses.",
+          "source_statement": "Conjecture 1 in §2, p. 5 of arXiv:1501.05388v2 compares Meijer G zeros with power-sum zeros for a_i ≥ 0 and ψ > 0."
+        },
+        "dependencies": "The frozen target imports Mathlib MellinInversion, Gamma.Basic and Data.Set.Card. Its source comparison uses (9), the Meijer contour definition, (21), and Theorem 6. The proof adapter imports the fixed upstream theorem independently.",
+        "domains": "The parameters are a positive natural p and real vectors of length p. The two variables being counted range over real points in (0, 1). The Gamma quotient is evaluated on the complex line Re s = 1.",
+        "evidence": {
+          "audit_sha256": "777e039be2fde0fa8a9099f044e725d48bad9faff4f12fc3be2458d5ed27b666",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20000620bdd334d523e89330049fca2255c1a78be2cbb44b5566d3ef78aaa96c"
+        },
+        "nonvacuity": "For p = 1, a_1 = 0, the choices b_1 = 1/2 and b_1 = 2 meet the hypotheses in each branch. The archived counterexample a = (3, 3), b = (1, 7) also meets every premise.",
+        "preparer": "site-publication-421cf61a8d6ca0d76c1425878b7c1488742883e0",
+        "reviewer": "site-review-CM_KoFnuIkUHKUuZNwuq4-0Z93WjdUJjn78PuvWPdkw",
+        "source_sha256": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5",
+        "target_digest": "cf2818cf649f05fb7bb044d7021c63fd18c71fd88cecfbdd58baf6759175a51c"
+      },
       "source": {
         "authors": [
           "D. B. Karp",
@@ -35,7 +59,7 @@
         "revision": "421cf61a8d6ca0d76c1425878b7c1488742883e0",
         "sha256": "18269a3f9e3fe900a2dbcb5b7270cd5f29f2b1c9d89ca0c3deeacc908cb967d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf2818cf649f05fb7bb044d7021c63fd18c71fd88cecfbdd58baf6759175a51c"
     }
   }
